@@ -2692,6 +2692,54 @@ puzzle = Puzzle(
     hidden_self=[],
 )`
 }, {
+name: 'NQT57',
+claims: ['Noble', 'TeaLady', 'Oracle', 'Slayer', 'Seamstress', 'Artist', 'Chef', 'Ravenkeeper'],
+hidden: ['Vigormortis', 'Poisoner', 'DevilsAdvocate'],
+value:
+`# NQT57: Neither Victims&nbsp;nor Executioners
+# https://www.reddit.com/r/BloodOnTheClocktower/comments/1o7eafy/weekly_puzzle_57_neither_victims_nor_executioners/
+You, Matt, Steph, Dan, Sarah, Fraser, Adam, Aoife = range(8)
+puzzle = Puzzle(
+    players=[
+        Player('You', claim=Noble, night_info={
+            1: Noble.Ping(Steph, Sarah, Aoife),
+        }),
+        Player('Matt', claim=TeaLady),
+        Player('Steph', claim=Oracle, night_info={
+            2: Oracle.Ping(1),
+            3: Oracle.Ping(1),
+            4: Oracle.Ping(1),
+        }),
+        Player('Dan', claim=Slayer, day_info={
+            2: Slayer.Shot(Adam, died=False),
+        }),
+        Player('Sarah', claim=Seamstress, night_info={
+            2: Seamstress.Ping(Adam, You, same=True),
+        }),
+        Player('Fraser', claim=Artist, day_info={
+            4: Artist.Ping(~IsCategory(Matt, Demon)),
+        }),
+        Player('Adam', claim=Chef, night_info={
+            1: Chef.Ping(0),
+        }),
+        Player('Aoife', claim=Ravenkeeper, night_info={
+            2: Ravenkeeper.Ping(Fraser, Artist),
+        }),
+    ],
+    day_events={
+        1: Execution(You, died=False),
+        2: Execution(Dan),
+        3: Execution(You, died=False),
+    },
+    night_deaths={
+        2: Aoife,
+        3: Sarah,
+        4: You,
+    },
+    hidden_characters=[Vigormortis, Poisoner, DevilsAdvocate],
+    hidden_self=[],
+)`
+}, {
 name: 'NQT58',
 claims: ['Dreamer', 'Politician', 'Puzzlemaster', 'Noble', 'NightWatchman', 'Shugenja', 'Juggler', 'NightWatchman', 'Seamstress'],
 hidden: ['Riot', 'Spy', 'Xaan', 'Politician'],
@@ -3016,9 +3064,8 @@ name: 'NQT66',
 claims: ['VillageIdiot', 'VillageIdiot', 'VillageIdiot', 'Investigator', 'Juggler', 'Ravenkeeper', 'FortuneTeller'],
 hidden: ['Imp', 'Poisoner'],
 value:
-`# NQT66: The Useful idiot
+`# NQT66: The Useful Idiot
 # https://www.reddit.com/r/BloodOnTheClocktower/comments/1qvsfho/weekly_puzzle_66_the_useful_idiot/
-# Notes: Uses the Pope
 You, Aoife, Matt, Fraser, Olivia, Tim, Sarah  = range(7)
 puzzle = Puzzle(
     players=[
@@ -3502,7 +3549,7 @@ claims: ['Investigator', 'Butler', 'Empath', 'Ravenkeeper', 'Undertaker', 'Chef'
 hidden: ['Imp', 'Poisoner', 'ScarletWoman', 'Spy', 'Baron', 'Drunk'],
 value:
 `# NQT74: You're Obviously Evil
-# https://www.reddit.com/r/BloodOnTheClocktower/comments/1ssip2i/weekly_puzzle_73_opening_theory/
+# https://www.reddit.com/r/BloodOnTheClocktower/comments/1t6bg84
 You, Fraser, Aoife, Dan, Sarah, Oscar, Tom, Matt, Hannah = range(9)
 puzzle = Puzzle(
     players=[
@@ -3655,9 +3702,8 @@ name: 'NQT78',
 claims: ['Undertaker', 'FortuneTeller', 'Slayer', 'Chef', 'Butler', 'Investigator', 'Ravenkeeper', 'Recluse', 'Saint'],
 hidden: ['Imp', 'Poisoner', 'ScarletWoman', 'Baron', 'Spy', 'Drunk'],
 value:
-`# Other: NQT78
+`# NQT78: It's Pronounced <i>Ee-fa</i>
 # https://www.reddit.com/r/BloodOnTheClocktower/comments/1ttxhpb/weekly_puzzle_78_its_pronounced_eefa/
-
 You, Charlotte, Fraser, Jasmine, Matt, Sarah, Dan, Aoife, Oscar = range(9)
 puzzle = Puzzle(
     players=[
@@ -3705,9 +3751,8 @@ name: 'NQT79',
 claims: ['Savant', 'Sweetheart', 'SnakeCharmer', 'Seamstress', 'Artist', 'Clockmaker', 'Mathematician', 'Juggler'],
 hidden: ['FangGu', 'Vigormortis', 'Vortox', 'NoDashii', 'Witch', 'Mutant'],
 value:
-`# Other: NQT79
+`# NQT79: Erudition Lesson
 # https://www.reddit.com/r/BloodOnTheClocktower/comments/1u30acu/weekly_puzzle_79_erudition_lesson/
-
 You, Edd, Goose, Seb, Louisa, Marc, Marsh, Chris = range(8)
 puzzle = Puzzle(
     players=[
@@ -3775,6 +3820,176 @@ puzzle = Puzzle(
     },
     hidden_characters=[FangGu, Vigormortis, Vortox, NoDashii, Witch, Mutant],
     hidden_self=[],
+)`
+}, {
+name: 'NQT80',
+claims: ['Investigator', 'Butler', 'FortuneTeller', 'Undertaker', 'Ravenkeeper', 'Recluse', 'Chef', 'Empath', 'Saint'],
+hidden: ['Imp', 'Spy', 'ScarletWoman', 'Xaan', 'Drunk'],
+value:
+`# NQT80: The X Factor
+# https://www.reddit.com/r/BloodOnTheClocktower/comments/1u865jx/weekly_puzzle_80_the_x_factor/
+You, Sarah, Charlotte, Fraser, Olivia, Matt, Hannah, Tom, Aoife = range(9)
+puzzle = Puzzle(
+    players=[
+        Player('You', claim=Investigator, night_info={
+            1: Investigator.Ping(Fraser, Hannah, Xaan),
+        }),
+        Player('Sarah', claim=Butler),
+        Player('Charlotte', claim=FortuneTeller, night_info={
+            1: FortuneTeller.Ping(You, Fraser, demon=False),
+            2: FortuneTeller.Ping(Charlotte, Olivia, demon=False),
+            3: FortuneTeller.Ping(Charlotte, Aoife, demon=True),
+            4: FortuneTeller.Ping(Sarah, Fraser, demon=False),
+        }),
+        Player('Fraser', claim=Undertaker, night_info={
+            2: Undertaker.Ping(You, Investigator),
+            3: Undertaker.Ping(Matt, Recluse),
+            4: Undertaker.Ping(Hannah, Chef),
+        }),
+        Player('Olivia', claim=Ravenkeeper, night_info={
+            3: Ravenkeeper.Ping(Charlotte, FortuneTeller),
+        }),
+        Player('Matt', claim=Recluse),
+        Player('Hannah', claim=Chef, night_info={
+            1: Chef.Ping(0),
+        }),
+        Player('Tom', claim=Empath, night_info={
+            1: Empath.Ping(0),
+        }),
+        Player('Aoife', claim=Saint),
+    ],
+    day_events={
+        1: Execution(You),
+        2: Execution(Matt),
+        3: Execution(Hannah),
+    },
+    night_deaths={
+        2: Tom,
+        3: Olivia,
+        4: Aoife,
+    },
+    hidden_characters=[Imp, Spy, ScarletWoman, Xaan, Drunk],
+    hidden_self=[Drunk],
+)`
+}, {
+name: 'NQT90',
+claims: ['FortuneTeller', 'Golem', 'Juggler', 'Empath', 'Librarian', 'Recluse', 'TownCrier', 'Saint', 'Chambermaid'],
+hidden: ['Imp', 'Spy', 'Xaan', 'Drunk'],
+value:
+`# Other: NQT90
+# https://www.reddit.com/r/BloodOnTheClocktower/comments/1wkib2v/weekly_puzzle_90_last_liar_standing/
+
+You, Dan, Anna, Aoife, Fraser, Tom, Jasmine, Olivia, Matt = range(9)
+puzzle = Puzzle(
+    players=[
+        Player('You', claim=FortuneTeller, night_info={
+            1: FortuneTeller.Ping(Aoife, Aoife, demon=False),
+        }),
+        Player('Dan', claim=Golem),
+        Player('Anna', claim=Juggler, night_info={
+            2: Juggler.Ping(1),
+        }, day_info={
+            1: Juggler.Juggle({Jasmine: Drunk, Matt: Drunk}),
+        }),
+        Player('Aoife', claim=Empath, night_info={
+            1: Empath.Ping(0),
+        }),
+        Player('Fraser', claim=Librarian, night_info={
+            1: Librarian.Ping(Tom, Olivia, Drunk),
+        }),
+        Player('Tom', claim=Recluse),
+        Player('Jasmine', claim=TownCrier,
+            day_info={
+                1: TownCrier.Nominators([Aoife, Tom]),
+                2: TownCrier.Nominators([Fraser, Tom]),
+            },
+            night_info={
+                2: TownCrier.Ping(False),
+                3: TownCrier.Ping(False),
+            },
+        ),
+        Player('Olivia', claim=Saint),
+        Player('Matt', claim=Chambermaid, night_info={
+            1: Chambermaid.Ping(Aoife, Olivia, 0),
+            2: Chambermaid.Ping(Dan, Fraser, 0),
+            3: Chambermaid.Ping(Fraser, Tom, 1),
+            4: Chambermaid.Ping(Fraser, Tom, 0),
+        }),
+    ],
+    day_events={
+        1: [
+            Dies(player=Olivia, after_nominating=False, after_nominated_by=Dan),
+            Execution(You),
+        ],
+        2: Execution(Anna),
+    },
+    night_deaths={
+        2: Aoife,
+        3: Dan,
+        4: Jasmine,
+    },
+    hidden_characters=[Imp, Spy, Xaan, Drunk],
+    hidden_self=[Drunk],
+)`
+}, {
+name: 'NQT97',
+claims: ['FortuneTeller', 'Undertaker', 'Slayer', 'Ravenkeeper', 'Librarian', 'Washerwoman', 'Chef', 'Investigator', 'Empath', 'Recluse'],
+hidden: ['Imp', 'Baron', 'Poisoner', 'ScarletWoman', 'Spy', 'Drunk'],
+value:
+`# Other: NQT97
+# URL: TODO
+
+You, Fraser, Oscar, Anna, Dan, Sula, Josh, Hannah, Tom, Charlotte = range(10)
+puzzle = Puzzle(
+    players=[
+        Player('You', claim=FortuneTeller, night_info={
+            1: FortuneTeller.Ping(Tom, Anna, demon=False),
+            2: FortuneTeller.Ping(Sula, You, demon=False),
+            3: FortuneTeller.Ping(Hannah, You, demon=True),
+            4: FortuneTeller.Ping(Fraser, Tom, demon=False),
+        }),
+        Player('Fraser', claim=Undertaker, night_info={
+            2: Undertaker.Ping(Josh, Chef),
+            3: Undertaker.Ping(Hannah, Investigator),
+            4: Undertaker.Ping(Sula, Poisoner),
+        }),
+        Player('Oscar', claim=Slayer, day_info={
+            4: Slayer.Shot(Fraser, died=False),
+        }),
+        Player('Anna', claim=Ravenkeeper, night_info={
+            2: Ravenkeeper.Ping(Hannah, ScarletWoman),
+        }),
+        Player('Dan', claim=Librarian, night_info={
+            1: Librarian.Ping(None),
+        }),
+        Player('Sula', claim=Washerwoman, night_info={
+            1: Washerwoman.Ping(You, Oscar, Slayer),
+        }),
+        Player('Josh', claim=Chef, night_info={
+            1: Chef.Ping(2),
+        }),
+        Player('Hannah', claim=Investigator, night_info={
+            1: Investigator.Ping(You, Anna, Poisoner),
+        }),
+        Player('Tom', claim=Empath, night_info={
+            1: Empath.Ping(2),
+            2: Empath.Ping(0),
+        }),
+        Player('Charlotte', claim=Recluse),
+    ],
+    day_events={
+        1: Execution(Josh),
+        2: Execution(Hannah),
+        3: Execution(Sula),
+    },
+    night_deaths={
+        2: Anna,
+        3: Tom,
+        4: Dan,
+        5: You,
+    },
+    hidden_characters=[Imp, Baron, Poisoner, ScarletWoman, Spy, Drunk],
+    hidden_self=[Drunk],
 )`
 }
 ], "Other": [{

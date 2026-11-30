@@ -4346,6 +4346,68 @@ def puzzle_NQT90():
     )
     return PuzzleDef(puzzle, solutions)
 
+
+def puzzle_NQT97():
+    # URL: TODO
+
+    You, Fraser, Oscar, Anna, Dan, Sula, Josh, Hannah, Tom, Charlotte = range(10)
+    puzzle = Puzzle(
+        players=[
+            Player('You', claim=FortuneTeller, night_info={
+                1: FortuneTeller.Ping(Tom, Anna, demon=False),
+                2: FortuneTeller.Ping(Sula, You, demon=False),
+                3: FortuneTeller.Ping(Hannah, You, demon=True),
+                4: FortuneTeller.Ping(Fraser, Tom, demon=False),
+            }),
+            Player('Fraser', claim=Undertaker, night_info={
+                2: Undertaker.Ping(Josh, Chef),
+                3: Undertaker.Ping(Hannah, Investigator),
+                4: Undertaker.Ping(Sula, Poisoner),
+            }),
+            Player('Oscar', claim=Slayer, day_info={
+                4: Slayer.Shot(Fraser, died=False),
+            }),
+            Player('Anna', claim=Ravenkeeper, night_info={
+                2: Ravenkeeper.Ping(Hannah, ScarletWoman),
+            }),
+            Player('Dan', claim=Librarian, night_info={
+                1: Librarian.Ping(None),
+            }),
+            Player('Sula', claim=Washerwoman, night_info={
+                1: Washerwoman.Ping(You, Oscar, Slayer),
+            }),
+            Player('Josh', claim=Chef, night_info={
+                1: Chef.Ping(2),
+            }),
+            Player('Hannah', claim=Investigator, night_info={
+                1: Investigator.Ping(You, Anna, Poisoner),
+            }),
+            Player('Tom', claim=Empath, night_info={
+                1: Empath.Ping(2),
+                2: Empath.Ping(0),
+            }),
+            Player('Charlotte', claim=Recluse),
+        ],
+        day_events={
+            1: Execution(Josh),
+            2: Execution(Hannah),
+            3: Execution(Sula),
+        },
+        night_deaths={
+            2: Anna,
+            3: Tom,
+            4: Dan,
+            5: You,
+        },
+        hidden_characters=[Imp, Baron, Poisoner, ScarletWoman, Spy, Drunk],
+        hidden_self=[Drunk],
+    )
+    solutions = (
+        (FortuneTeller, Poisoner, Slayer, Ravenkeeper, Librarian, Washerwoman,
+            Chef, ScarletWoman, Empath, Imp),
+    )
+    return PuzzleDef(puzzle, solutions)
+
 def puzzle_josef_yes_but_dont():
     # A puzzle that relies on the ScarletWoman catching a Recluse death
     You, Ali, Edd, Riley, Adam, Gina, Katharine, Tom, Zak, Jodie, _ = range(11)
